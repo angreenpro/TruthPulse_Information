@@ -8,14 +8,11 @@ import models.Post;
 import models.engagement.VerificationResult;
 
 /**
- * Chiến lược kiểm chứng Tầng 1 kết hợp (Composite Strategy):
- * 40% điểm cảm xúc + 60% điểm bình luận + điểm cộng từ báo cáo vi phạm (tối đa +20).
+ * Chiến lược kiểm chứng Tầng 1 kết hợp (Composite Strategy, đơn giản hóa):
+ * score = clamp((Interaction + Comment) / 2 + 5 * reportCount, 0, 100).
  */
 public class HybridVerificationStrategy implements VerificationStrategy {
-    public static final double INTERACTION_WEIGHT = 0.4;
-    public static final double COMMENT_WEIGHT = 0.6;
     public static final double REPORT_POINTS_EACH = 5.0;
-    public static final double MAX_REPORT_BONUS = 20.0;
     public static final double DISPUTED_THRESHOLD = 60.0;
 
     private final InteractionVerificationStrategy interactionStrategy;
@@ -41,17 +38,15 @@ public class HybridVerificationStrategy implements VerificationStrategy {
 
         VerificationResult interResult = interactionStrategy.evaluate(post);
         VerificationResult commentResult = commentStrategy.evaluate(post);
-        double reportBonus = Math.min(MAX_REPORT_BONUS, post.getReportCount() * REPORT_POINTS_EACH);
+        double reportBonus = post.getReportCount() * REPORT_POINTS_EACH;
 
-        double combined = (INTERACTION_WEIGHT * interResult.suspicionScore())
-                + (COMMENT_WEIGHT * commentResult.suspicionScore())
-                + reportBonus;
+        double combined = (interResult.suspicionScore() + commentResult.suspicionScore()) / 2.0 + reportBonus;
         double hybridScore = Math.max(0.0, Math.min(100.0, combined));
 
         PostStatus suggested = (hybridScore >= DISPUTED_THRESHOLD) ? PostStatus.DISPUTED : PostStatus.UNVERIFIED;
         String reason = String.format(
                 Locale.US,
-                "Hybrid score=%.1f (Interaction=%.1f, Comment=%.1f, ReportBonus=+%.0f)",
+                "Hybrid score=%.1f (Interaction=%.1f, Comment=%.1f, Reports=+%.0f)",
                 hybridScore,
                 interResult.suspicionScore(),
                 commentResult.suspicionScore(),

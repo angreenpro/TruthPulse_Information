@@ -10,13 +10,13 @@ import models.engagement.Interaction;
 import models.engagement.VerificationResult;
 
 /**
- * Chiến lược kiểm chứng Tầng 1 dựa trên tỷ lệ cảm xúc tiêu cực/nghi vấn
- * (như ANGRY, HAHA) trên bài viết.
+ * Chiến lược kiểm chứng Tầng 1 dựa trên tổng điểm cảm xúc nghi vấn (đơn giản hóa):
+ * score = clamp(10 * tổng suspicionDelta, 0, 100).
  */
 public class InteractionVerificationStrategy implements VerificationStrategy {
     public static final int MIN_INTERACTIONS = 3;
+    public static final double POINTS_PER_DELTA = 10.0;
     public static final double DISPUTED_THRESHOLD = 60.0;
-    private static final double MAX_DELTA_PER_INTERACTION = 4.0;
 
     @Override
     public VerificationResult evaluate(Post post) {
@@ -34,9 +34,7 @@ public class InteractionVerificationStrategy implements VerificationStrategy {
                 .mapToInt(interaction -> interaction.type().getSuspicionDelta())
                 .sum();
 
-        double rawScore = (totalDelta / (interactions.size() * MAX_DELTA_PER_INTERACTION)) * 100.0;
-        double score = Math.max(0.0, Math.min(100.0, rawScore));
-
+        double score = Math.max(0.0, Math.min(100.0, totalDelta * POINTS_PER_DELTA));
         PostStatus suggested = (score >= DISPUTED_THRESHOLD) ? PostStatus.DISPUTED : PostStatus.UNVERIFIED;
         String reason = String.format(
                 Locale.US,
