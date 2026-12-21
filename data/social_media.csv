@@ -1,0 +1,35 @@
+recordType,roleOrAuthor,usernameOrFollower,param1,param2
+# 1. Nguon phat tin (3 Bot cho cac kich ban doi chung Test 1, Test 2, Test 4)
+USER,BOT,Bot_01,FakeNet_Alpha,0.30
+USER,BOT,Bot_02,FakeNet_Beta,0.30
+USER,BOT,Bot_03,FakeNet_Gamma,0.30
+# 2. Cac tac nhan chinh tren mang (8 tai khoan)
+USER,KOL,KOL_Celeb,60,15
+USER,FACT_CHECKER,ChuyenGia_KiemChung,VNCheck,
+USER,NORMAL,User_An,50,
+USER,NORMAL,User_Binh,45,
+USER,NORMAL,User_Chi,75,
+USER,NORMAL,User_Dung,40,
+USER,NORMAL,User_Minh,72,
+USER,NORMAL,User_Lan,80,
+# 3. Cac dong loi co tinh cai san (Kiem thu Test 3 khi nap file)
+USER,NORMAL,User_Loi_Score,999,
+USER,NORMAL,User_An,55,
+FOLLOW,Bot_01,User_KhongTonTai,,
+FOLLOW,User_An,User_An,,
+# 4. Nhanh Test 1 (Bot_01: Khong co Fact-Checker o Layer 1)
+FOLLOW,Bot_01,KOL_Celeb,,
+FOLLOW,Bot_01,User_An,,
+# 5. Nhanh Test 2 (Bot_02: ChuyenGia_KiemChung dung dau Layer 1)
+FOLLOW,Bot_02,ChuyenGia_KiemChung,,
+FOLLOW,Bot_02,KOL_Celeb,,
+FOLLOW,Bot_02,User_An,,
+# 6. Nhanh Test 4 (Bot_03: 3 NormalUser canh giac cao dung truoc KOL_Celeb)
+FOLLOW,Bot_03,User_Minh,,
+FOLLOW,Bot_03,User_Chi,,
+FOLLOW,Bot_03,User_Lan,,
+FOLLOW,Bot_03,KOL_Celeb,,
+# 7. Mang luoi Layer 2 (Theo doi KOL_Celeb va User_An)
+FOLLOW,KOL_Celeb,User_Binh,,
+FOLLOW,KOL_Celeb,User_Chi,,
+FOLLOW,User_An,User_Dung,,

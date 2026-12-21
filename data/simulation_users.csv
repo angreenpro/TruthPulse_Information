@@ -1,0 +1,12 @@
+username,role,credibilityWeight,followerCount,sharedFakeNewsCount
+Bot_01,BOT_USER,0.2,2,0
+Bot_02,BOT_USER,0.2,3,0
+Bot_03,BOT_USER,0.2,4,0
+KOL_Celeb,KOL_USER,1.5,2,1
+ChuyenGia_KiemChung,FACT_CHECKER,3.0,0,0
+User_An,NORMAL_USER,1.0,1,1
+User_Binh,NORMAL_USER,1.0,0,1
+User_Chi,NORMAL_USER,1.0,0,1
+User_Dung,NORMAL_USER,1.0,0,1
+User_Minh,NORMAL_USER,1.0,0,0
+User_Lan,NORMAL_USER,1.0,0,0

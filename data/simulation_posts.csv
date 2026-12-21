@@ -1,0 +1,4 @@
+postId,authorUsername,topic,baseVirality,effectiveVirality,isActuallyFake,status,shareCount,interactionCount,commentCount,reportCount,verifiedBy
+POST_01,Bot_01,FINANCE,85,85,true,UNVERIFIED,5,5,5,0,
+POST_02,Bot_02,HEALTH,70,35,true,FAKE_WARNING,0,3,3,0,ChuyenGia_KiemChung (VNCheck)
+POST_04,Bot_03,TECHNOLOGY,70,52,true,DISPUTED,0,4,4,3,
